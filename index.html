@@ -3,210 +3,601 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anusha Kuruba - Portfolio</title>
+    <title>Anusha Kuruba | Software Developer</title>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        /* Global Styles */
+        * {
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
         }
 
-        header {
-            background-color: #333;
-            color: #fff;
-            padding: 1rem 0;
+        :root {
+            --bg-color: #081b29;
+            --second-bg-color: #112e42;
+            --text-color: #ededed;
+            --main-color: #00abf0;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .heading span {
+            color: var(--main-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--main-color);
+            border-radius: 40px;
+            font-size: 16px;
+            color: var(--bg-color);
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s ease;
+            border: 2px solid var(--main-color);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--main-color);
+            box-shadow: 0 0 20px var(--main-color);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 10%;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: .3s;
+            background-color: rgba(8, 27, 41, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 25px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .navbar a {
+            font-size: 18px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 35px;
+            transition: .3s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--main-color);
+        }
+
+        /* Hero Section */
+        section {
+            min-height: 100vh;
+            padding: 10rem 9% 2rem;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 0 9%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .hero-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--main-color);
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            margin: 20px 0 40px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: 2px solid var(--main-color);
+            border-radius: 50%;
+            font-size: 20px;
+            color: var(--main-color);
+            text-decoration: none;
+            margin: 0 15px 30px 0;
+            transition: .5s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--main-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--main-color);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--second-bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: var(--bg-color);
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .skill-box {
+            flex: 1 1 15rem;
+            background: var(--second-bg-color);
+            padding: 3rem 2rem 4rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: .2rem solid var(--bg-color);
+            transition: .5s ease;
+        }
+
+        .skill-box:hover {
+            border-color: var(--main-color);
+            transform: scale(1.05);
+        }
+
+        .skill-box i {
+            font-size: 5rem;
+            color: var(--main-color);
+        }
+
+        .skill-box h3 {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            background-color: var(--second-bg-color);
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 2rem;
+            background: var(--bg-color);
+            padding: 2rem;
+            border: 1px solid transparent;
+            transition: .3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--main-color);
+            transform: translateY(-10px);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: var(--main-color);
+        }
+
+        .project-card p {
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tech-stack span {
+            background: var(--second-bg-color);
+            color: var(--main-color);
+            padding: 0.3rem 0.7rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            background-color: var(--bg-color);
+        }
+        .timeline-items {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .timeline-items::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background-color: var(--main-color);
+            left: calc(50% - 1px);
+        }
+        .timeline-item {
+            margin-bottom: 40px;
+            width: 100%;
+            position: relative;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-item:nth-child(odd) {
+            padding-right: calc(50% + 30px);
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) {
+            padding-left: calc(50% + 30px);
+        }
+        .timeline-dot {
+            height: 16px;
+            width: 16px;
+            background-color: var(--main-color);
+            position: absolute;
+            left: calc(50% - 8px);
+            border-radius: 50%;
+            top: 10px;
+        }
+        .timeline-date {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--main-color);
+            margin: 6px 0 15px;
+        }
+        .timeline-content {
+            background-color: var(--second-bg-color);
+            padding: 20px;
+            border-radius: 1rem;
+        }
+        .timeline-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .timeline-content p {
+            font-size: 16px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--second-bg-color);
             text-align: center;
         }
 
-        header h1 {
-            margin: 0;
-            font-size: 2.5rem;
+        .contact form {
+            max-width: 70rem;
+            margin: 1rem auto;
+            text-align: center;
+            margin-bottom: 3rem;
         }
 
-        header p {
-            margin: 0.5rem 0;
-        }
-
-        .contact-info {
-            font-size: 0.9rem;
-        }
-
-        .contact-info a {
-            color: #fff;
-            text-decoration: none;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: #fff;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-
-        section {
+        .contact p {
+            font-size: 1.2rem;
             margin-bottom: 2rem;
         }
 
-        h2 {
-            color: #007BFF;
-            border-bottom: 2px solid #007BFF;
-            padding-bottom: 0.5rem;
+        /* Footer */
+        .footer {
+            min-height: auto;
+            padding: 2rem 9%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-color);
         }
 
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        li {
-            margin-bottom: 1rem;
-        }
-
-        .project, .internship {
-            background-color: #e9ecef;
-            padding: 1rem;
-            border-radius: 5px;
-            margin-bottom: 1rem;
-        }
-
-        footer {
+        .footer-text p {
+            font-size: 0.9rem;
             text-align: center;
-            padding: 1rem 0;
-            background-color: #333;
-            color: #fff;
-            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px 5%;
+            }
+            .navbar {
+                display: none; /* Simple hiding for this example. Can be replaced with a hamburger menu. */
+            }
+            section {
+                padding: 8rem 5% 2rem;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-content h3 {
+                font-size: 1.8rem;
+            }
+            .timeline-items::before {
+                left: 7px;
+            }
+            .timeline-item:nth-child(odd) {
+                padding-right: 0;
+                text-align: left;
+            }
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-left: 37px;
+            }
+            .timeline-dot {
+                left: 0;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        [cite_start]<h1>ANUSHA KURUBA</h1> [cite: 1]
-        <p>Software Developer</p>
-        <div class="contact-info">
-            [cite_start]<p>📧 kurubaanusha620@gmail.com</p> [cite: 2]
-            [cite_start]<p>📞 +91-7981086497</p> [cite: 2]
-            [cite_start]<p><a href="https://linkedin.com/in/kuruba-anusha-36684b2b5" target="_blank">LinkedIn</a></p> [cite: 2]
-        </div>
+    <header class="header">
+        <a href="#" class="logo">Anusha.</a>
+        <nav class="navbar">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <main>
-        <section id="career-objective">
-            [cite_start]<h2>Career Objective</h2> [cite: 3]
-            <p>
-                [cite_start]Seeking a challenging role in a growth-oriented organization where I can apply my skills in Java, SQL, and software development[cite: 4]. [cite_start]I am eager to contribute to real-time projects, enhance my technical abilities, and add significant value to the team[cite: 5].
-            </p>
-        </section>
+    <section class="hero">
+        <div class="hero-content">
+            [cite_start]<h1>Hi, I'm Anusha Kuruba [cite: 1]</h1>
+            <h3 class="typewriter"></h3>
+            [cite_start]<p>Seeking a challenging role in a growth-oriented organization where I can apply my skills in Java, SQL, and software development, eager to contribute to real-time projects and add significant value. [cite: 5, 6]</p>
+            <div class="social-links">
+                <a href="mailto:kurubaanusha620@gmail.com"><i class='bx bxl-gmail'></i></a> <a href="https://linkedin.com/in/kuruba-anusha-36684b2b5" target="_blank"><i class='bx bxl-linkedin'></i></a> </div>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
 
-        <hr>
-
-        <section id="education">
-            [cite_start]<h2>Education</h2> [cite: 6]
-            <ul>
-                <li>
-                    [cite_start]<h3>B.Tech, Electronics & Communication Engineering</h3> [cite: 7]
-                    <p>G. Pullaiah College of Engineering and Technology, Kurnool | [cite_start]2021 – 2025</p> [cite: 7]
-                    [cite_start]<p>CGPA: 8.98/10.0</p> [cite: 8]
-                </li>
-                <li>
-                    [cite_start]<h3>Intermediate, MPC</h3> [cite: 9]
-                    <p>Narayana Junior College | [cite_start]2019 – 2021</p> [cite: 9]
-                    [cite_start]<p>CGPA: 9.19/10.0</p> [cite: 10]
-                </li>
-                <li>
-                    [cite_start]<h3>Secondary School Certificate (SSC)</h3> [cite: 11]
-                    <p>Sri Vidyanikethan E.M. High School | [cite_start]2018 – 2019</p> [cite: 12]
-                    [cite_start]<p>CGPA: 9.5/10.0</p> [cite: 12]
-                </li>
-            </ul>
-        </section>
-
-        <hr>
-
-        <section id="skills">
-            [cite_start]<h2>Technical Skills</h2> [cite: 13]
-            <ul>
-                [cite_start]<li><strong>Programming Languages:</strong> Core Java, Python [cite: 14]</li>
-                [cite_start]<li><strong>Web Technologies:</strong> HTML, CSS, JavaScript [cite: 15]</li>
-                [cite_start]<li><strong>Development Tools:</strong> GitHub, VS Code [cite: 16]</li>
-                [cite_start]<li><strong>Databases:</strong> MySQL [cite: 17]</li>
-            </ul>
-            [cite_start]<h3>Core Competencies</h3> [cite: 18]
-            [cite_start]<p>Problem-Solving, Team Collaboration, Communication, Adaptability, Quick Learning [cite: 18]</p>
-        </section>
-
-        <hr>
-
-        <section id="projects">
-            [cite_start]<h2>Projects</h2> [cite: 21]
-            <div class="project">
-                [cite_start]<h3>Library Management System</h3> [cite: 22]
-                [cite_start]<p>Designed a Java-based desktop application with a SQL backend to manage books in the library[cite: 22].</p>
-                [cite_start]<p><strong>Technologies:</strong> Java, SQL [cite: 23]</p>
+    <section id="about" class="about">
+        <h2 class="heading" data-aos="fade-up">About <span>Me</span></h2>
+        <div class="about-content" data-aos="fade-up" data-aos-delay="200">
+            <div class="about-text">
+                <h3>Software Developer & Innovator</h3>
+                [cite_start]<p>I am a final-year Electronics & Communication Engineering student at G. Pullaiah College of Engineering and Technology with a passion for building robust software solutions. [cite: 8, 9] My academic journey and hands-on projects have provided me with a strong foundation in problem-solving and application development. [cite_start]As a Technical Mentor for ATAL Tinker Labs, I guide school students in developing STEM projects, fostering innovation from a young age. [cite: 45, 47] [cite_start]My experience as an active NSS member has also honed my collaboration and community engagement skills. [cite: 48]</p>
             </div>
-            <div class="project">
-                [cite_start]<h3>Automatic Dam Gate Control System</h3> [cite: 24]
-                [cite_start]<p>Engineered an IC-based automated system to intelligently control dam gates, enhance water management, and prevent potential flooding[cite: 24].</p>
-                [cite_start]<p><strong>Technologies:</strong> Embedded Systems, ICs [cite: 25]</p>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2 class="heading" data-aos="fade-up">My <span>Skills</span></h2>
+        <div class="skills-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="skill-box">
+                <i class='bx bxl-java'></i>
+                [cite_start]<h3>Java [cite: 15]</h3>
             </div>
-            <div class="project">
-                [cite_start]<h3>Prison Monitoring System</h3> [cite: 26]
-                [cite_start]<p>Designed an Arduino-powered security system using GPS and GSM modules for real-time location tracking and instant SMS alerts[cite: 26].</p>
-                [cite_start]<p><strong>Technologies:</strong> Arduino, GPS, GSM [cite: 27]</p>
+            <div class="skill-box">
+                <i class='bx bxl-python'></i>
+                [cite_start]<h3>Python [cite: 15]</h3>
             </div>
-        </section>
-
-        <hr>
-        
-        <section id="certifications">
-            [cite_start]<h2>Certifications</h2> [cite: 28]
-            <ul>
-                [cite_start]<li>SQL Certification – Hacker Rank (June 2025) [cite: 29]</li>
-                [cite_start]<li>Joy of Computing using Python – NPTEL (December 2024) [cite: 30]</li>
-                [cite_start]<li>Programming in Java – NPTEL (April 2024) [cite: 31]</li>
-                [cite_start]<li>MATLAB Onramp – MathWorks (January 2023) [cite: 32]</li>
-            </ul>
-        </section>
-        
-        <hr>
-
-        <section id="internships">
-            [cite_start]<h2>Internships</h2> [cite: 19]
-            <div class="internship">
-                [cite_start]<h3>IoT Development Intern</h3> [cite: 20]
-                [cite_start]<p>Skill Dzire (APSCHE Initiative)</p> [cite: 20]
-                [cite_start]<p>Completed a comprehensive 2-month internship focused on Internet of Things (IoT) principles and applications, gaining hands-on experience with sensors, microcontrollers, and data transmission protocols[cite: 20].</p>
+            <div class="skill-box">
+                <i class='bx bx-data'></i>
+                [cite_start]<h3>SQL [cite: 15]</h3>
             </div>
-        </section>
+            <div class="skill-box">
+                <i class='bx bxl-html5'></i>
+                [cite_start]<h3>HTML [cite: 15]</h3>
+            </div>
+            <div class="skill-box">
+                <i class='bx bx-chip'></i>
+                [cite_start]<h3>Embedded Systems [cite: 32]</h3>
+            </div>
+             <div class="skill-box">
+                <i class='bx bxs-group'></i>
+                [cite_start]<h3>Team Collaboration [cite: 16]</h3>
+            </div>
+        </div>
+    </section>
 
-        <hr>
-        
-        <section id="leadership">
-            [cite_start]<h2>Leadership & Volunteering</h2> [cite: 33]
-            <ul>
-                <li>
-                    [cite_start]<h3>Technical Mentor</h3> [cite: 34]
-                    <p>ATAL Tinker Labs, Kurnool | [cite_start]Sep 2022 – Present</p> [cite: 34]
-                    [cite_start]<p>Guide and mentor school students in developing STEM-based projects, fostering innovation and technical skills[cite: 34].</p>
-                </li>
-                <li>
-                    [cite_start]<h3>Active NSS Member</h3> [cite: 35]
-                    <p>G. Pullaiah College of Engineering and Technology | [cite_start]Dec 2021 – Present</p> [cite: 35]
-                    [cite_start]<p>Participate in community service initiatives, including social awareness campaigns and environmental drives[cite: 35].</p>
-                </li>
-            </ul>
-        </section>
-        
-    </main>
+    <section id="projects" class="projects">
+        <h2 class="heading" data-aos="fade-up">Latest <span>Projects</span></h2>
+        <div class="projects-container">
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
+                [cite_start]<h3>Library Management System [cite: 29]</h3>
+                [cite_start]<p>Designed a Java-based desktop application with a SQL backend to manage books in the library. [cite: 29]</p>
+                <div class="tech-stack"><span>Java</span><span>SQL</span></div> </div>
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
+                [cite_start]<h3>Automatic Dam Gate Control [cite: 31]</h3>
+                [cite_start]<p>Engineered an IC-based automated system to intelligently control dam gates, enhance water management, and prevent potential flooding. [cite: 31]</p>
+                <div class="tech-stack"><span>Embedded Systems</span><span>ICs</span></div> </div>
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="300">
+                [cite_start]<h3>Prison Monitoring System [cite: 33]</h3>
+                [cite_start]<p>Designed an Arduino-powered security system using GPS and GSM modules for real-time location tracking and instant SMS alerts. [cite: 33]</p>
+                <div class="tech-stack"><span>Arduino</span><span>GPS</span><span>GSM</span></div> </div>
+        </div>
+    </section>
 
-    <footer>
-        <p>Date: July 21, 2025 | [cite_start]Place: Kurnool</p> [cite: 38, 39]
-        [cite_start]<p>I hereby declare that all the information provided above is true and correct to the best of my knowledge and belief[cite: 37].</p>
+    <section id="timeline" class="timeline-section">
+        <h2 class="heading" data-aos="fade-up">My <span>Journey</span></h2>
+        <div class="timeline-items">
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                [cite_start]<div class="timeline-date">2021 - 2025 [cite: 19, 20]</div>
+                <div class="timeline-content">
+                    [cite_start]<h3>B.Tech, Electronics & Communication Engineering [cite: 8]</h3>
+                    <p>G. [cite_start]Pullaiah College of Engineering and Technology, Kurnool. [cite: 9] [cite_start]CGPA: 8.98/10.0 [cite: 21]</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2 Months</div>
+                <div class="timeline-content">
+                    [cite_start]<h3>IoT Development Intern [cite: 18]</h3>
+                    [cite_start]<p>Skill Dzire (APSCHE Initiative). [cite: 26] [cite_start]Gained hands-on experience with sensors, microcontrollers, and data transmission protocols. [cite: 27]</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                [cite_start]<div class="timeline-date">2019 - 2021 [cite: 22]</div>
+                <div class="timeline-content">
+                    [cite_start]<h3>Intermediate, MPC [cite: 10]</h3>
+                    [cite_start]<p>Narayana Junior College. [cite: 11] [cite_start]CGPA: 9.19/10.0 [cite: 23]</p>
+                </div>
+            </div>
+             <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                [cite_start]<div class="timeline-date">2018 - 2019 [cite: 24]</div>
+                <div class="timeline-content">
+                    [cite_start]<h3>Secondary School Certificate (SSC) [cite: 12]</h3>
+                    [cite_start]<p>Sri Vidyanikethan E.M. High School. [cite: 13] [cite_start]CGPA: 9.5/10.0 [cite: 25]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+         <h2 class="heading" data-aos="fade-up">Contact <span>Me</span></h2>
+         <form action="#" data-aos="zoom-in">
+            <p>Feel free to reach out! My inbox is always open.</p>
+            <a href="mailto:kurubaanusha620@gmail.com" class="btn">kurubaanusha620@gmail.com</a> </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-text">
+            <p>Copyright &copy; 2025 by Anusha Kuruba | All Rights Reserved.</p>
+        </div>
     </footer>
 
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // Initialize AOS (Animate on Scroll)
+            AOS.init({
+                duration: 1000, // animation duration in milliseconds
+                once: true,     // whether animation should happen only once
+            });
+
+            // Typewriter Effect
+            const typewriterElement = document.querySelector('.typewriter');
+            const texts = [
+                "A Software Developer.",
+                "An IoT Enthusiast.",
+                "A Quick Learner.",
+            ];
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentText = texts[textIndex];
+                let displayText = '';
+
+                if (isDeleting) {
+                    displayText = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    displayText = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                typewriterElement.innerHTML = displayText;
+
+                let typeSpeed = isDeleting ? 100 : 200;
+
+                if (!isDeleting && charIndex === currentText.length) {
+                    typeSpeed = 2000; // Pause at end of word
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                    typeSpeed = 500; // Pause before starting new word
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+
+            type();
+
+            // Smooth scroll for navigation links
+            const navLinks = document.querySelectorAll('.navbar a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 70, // Adjust for fixed header
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
